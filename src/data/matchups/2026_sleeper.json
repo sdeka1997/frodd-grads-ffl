@@ -5,7 +5,7 @@
     "totalPeriods": 17,
     "playoffTeamCount": 8,
     "status": "in_progress",
-    "lastScoredWeek": 11
+    "lastScoredWeek": 12
   },
   "mappings": {
     "teams": {
@@ -13,8 +13,8 @@
         "teamId": 1,
         "ownerId": "649449296185393152",
         "managerName": "Swapnav",
-        "teamName": "all’s fair in love&warren",
-        "playoffSeed": 7,
+        "teamName": "prisoners’ dilemma",
+        "playoffSeed": 8,
         "finalRank": 0
       },
       "2": {
@@ -38,7 +38,7 @@
         "ownerId": "1253774743752937472",
         "managerName": "Arun",
         "teamName": "PantomimeKane",
-        "playoffSeed": 5,
+        "playoffSeed": 6,
         "finalRank": 0
       },
       "5": {
@@ -62,7 +62,7 @@
         "ownerId": "994051773549633536",
         "managerName": "Smeet",
         "teamName": "#Swacko",
-        "playoffSeed": 8,
+        "playoffSeed": 9,
         "finalRank": 0
       },
       "8": {
@@ -70,7 +70,7 @@
         "ownerId": "1154199635821522944",
         "managerName": "Ro K",
         "teamName": "rokrish96",
-        "playoffSeed": 6,
+        "playoffSeed": 7,
         "finalRank": 0
       },
       "9": {
@@ -86,7 +86,7 @@
         "ownerId": "1260468517744943104",
         "managerName": "Palanki",
         "teamName": "It Doesn’t Matter.",
-        "playoffSeed": 7,
+        "playoffSeed": 8,
         "finalRank": 0
       },
       "11": {
@@ -102,7 +102,7 @@
         "ownerId": "996604246772576256",
         "managerName": "Shrey",
         "teamName": "Cookin’ with Kraft cheese",
-        "playoffSeed": 3,
+        "playoffSeed": 4,
         "finalRank": 0
       }
     },
@@ -1176,6 +1176,102 @@
         "teamId": 10,
         "manager": "Palanki",
         "points": 90.76
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 3,
+        "manager": "Asad",
+        "points": 102.6
+      },
+      "away": {
+        "teamId": 10,
+        "manager": "Palanki",
+        "points": 113.74
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "HOME",
+      "home": {
+        "teamId": 8,
+        "manager": "Ro K",
+        "points": 126.34
+      },
+      "away": {
+        "teamId": 9,
+        "manager": "Manuj",
+        "points": 85.52
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 5,
+        "manager": "Ameesh",
+        "points": 98.64
+      },
+      "away": {
+        "teamId": 7,
+        "manager": "Smeet",
+        "points": 166.66
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "HOME",
+      "home": {
+        "teamId": 1,
+        "manager": "Swapnav",
+        "points": 132
+      },
+      "away": {
+        "teamId": 6,
+        "manager": "Ro B",
+        "points": 123
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "HOME",
+      "home": {
+        "teamId": 4,
+        "manager": "Arun",
+        "points": 91.02
+      },
+      "away": {
+        "teamId": 11,
+        "manager": "Sai",
+        "points": 85.04
+      }
+    },
+    {
+      "period": 12,
+      "isPlayoff": false,
+      "label": "",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 2,
+        "manager": "Nikhil",
+        "points": 105.14
+      },
+      "away": {
+        "teamId": 12,
+        "manager": "Shrey",
+        "points": 134.42
       }
     }
   ]
