@@ -17,7 +17,7 @@ export const SLEEPER_LEAGUE_IDS: Record<string, string> = {
 export const ROUND_ROBIN_WEEKS = 11;
 
 /** Sleeper user id → the name the site uses everywhere else */
-const MANAGER_NAMES: Record<string, string> = {
+export const MANAGER_NAMES: Record<string, string> = {
   '649449296185393152': 'Swapnav',
   '993281156730753024': 'Nikhil',
   '727988023450505216': 'Asad',
