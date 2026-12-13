@@ -7,6 +7,7 @@ import { ALL_YEARS, LATEST_YEAR } from '@/utils/seasons';
 import HallOfFameStack from '@/components/HallOfFameStack';
 
 const NAV_CARDS = [
+  { href: '/playoff-picture', icon: Trophy, label: 'Playoff Picture', sub: 'Live playoff race' },
   { href: '/managers',   icon: Users,        label: 'Managers',         sub: 'Career stats & profiles' },
   { href: '/seasons',    icon: CalendarDays, label: 'Seasons',          sub: 'Year-by-year breakdowns' },
   { href: '/rivalries',  icon: Swords,       label: 'Rivalries',        sub: 'Head-to-head records' },
