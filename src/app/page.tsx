@@ -5,8 +5,7 @@
 import { redirect } from 'next/navigation';
 
 export default function LandingPage() {
-  // Feature the playoff race during the final regular-season week; restore /dashboard afterward.
-  redirect('/playoff-picture');
+  redirect('/dashboard');
 }
 
 // ─── PRESERVED LANDING PAGE (re-enable for 2027) ───────────────────────────

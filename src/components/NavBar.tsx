@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 type DropdownName = 'rules' | 'history' | 'analytics' | null;
 
 const PAGE_NAMES: Record<string, string> = {
-  '/playoff-picture': 'Playoff Picture',
   '/rules': 'Rules',
   '/rules/flex': 'Flex Schedule',
   '/managers': 'Managers',
@@ -157,7 +156,7 @@ export default function NavBar() {
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
   const inHistory = ['/managers', '/seasons', '/rivalries', '/allstar'].some(p => isActive(p));
-  const inAnalytics = ['/playoff-picture', '/luck', '/clutchness', '/matrix', '/shotgun', '/highroller', '/median'].some(p => isActive(p));
+  const inAnalytics = ['/luck', '/clutchness', '/matrix', '/shotgun', '/highroller', '/median'].some(p => isActive(p));
 
 
   const desktopLinkClass = (active: boolean) =>
@@ -251,7 +250,6 @@ export default function NavBar() {
                   <div className="absolute top-full left-0 w-48 bg-slate-900 border border-slate-800 rounded-md shadow-xl z-[9999]">
                     <Link href="/luck" className={desktopDropdownItemClass(isActive('/luck'))} onClick={() => setOpen(null)}>Luck Index</Link>
                     <Link href="/clutchness" className={desktopDropdownItemClass(isActive('/clutchness'))} onClick={() => setOpen(null)}>Clutchness</Link>
-                    <Link href="/playoff-picture" className={desktopDropdownItemClass(isActive('/playoff-picture'))} onClick={() => setOpen(null)}>Playoff Picture</Link>
                     <Link href="/matrix" className={desktopDropdownItemClass(isActive('/matrix'))} onClick={() => setOpen(null)}>Supremacy Matrix</Link>
                     <Link href="/shotgun" className={desktopDropdownItemClass(isActive('/shotgun'))} onClick={() => setOpen(null)}>Shotgun</Link>
                     <Link href="/highroller" className={desktopDropdownItemClass(isActive('/highroller'))} onClick={() => setOpen(null)}>High Roller</Link>
@@ -358,7 +356,6 @@ export default function NavBar() {
               {[
                 { href: '/luck', label: 'Luck Index' },
                 { href: '/clutchness', label: 'Clutchness' },
-                { href: '/playoff-picture', label: 'Playoff Picture' },
                 { href: '/matrix', label: 'Supremacy Matrix' },
                 { href: '/shotgun', label: 'Shotgun' },
                 { href: '/highroller', label: 'High Roller' },

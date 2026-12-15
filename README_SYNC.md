@@ -33,6 +33,24 @@ actually played. Pages get their list of seasons from `src/utils/seasons.ts`, wh
 4. To include the finished season in the Median What-If pages, add its playoff format to
    `FORMATS` in `src/utils/medianScoring.ts` (that page only replays final seasons).
 
+## Playoff picture
+
+The final-week playoff picture is archived in `src/archived/PlayoffPicture.tsx`.
+It has no public route or navigation links between seasons. Its supporting calculations
+remain in `src/utils/playoffPicture.ts` and `src/utils/playoffScenarios.ts`.
+
+To bring it back for a future final regular-season week:
+
+1. Add the current Sleeper season and league ID in `src/data/seasons.json` and
+   `src/utils/sleeperStandings.ts`, and verify the playoff and scoring settings.
+2. Restore a route at `src/app/playoff-picture/page.tsx` that renders the archived
+   component. Restore navigation links, and optionally point the homepage redirect
+   at `/playoff-picture` for the final week.
+3. Verify live scores, projections, tiebreakers, and clinch calculations for that
+   league before publishing. The projected scores are estimates.
+4. After the regular-season race, remove the route and links again and restore the
+   homepage redirect to `/dashboard`.
+
 ## Pipeline
 
 ```bash
