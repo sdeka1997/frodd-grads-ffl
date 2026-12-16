@@ -113,6 +113,10 @@ export default function MedianLanding({ seasons }: { seasons: SeasonWhatIf[] }) 
       </div>
 
       {/* SEASONS */}
+      <Link href="/median/breakdown" className="group flex items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-500/40 hover:bg-slate-800/40 transition-colors">
+        <div><h2 className="text-lg font-bold">Single-Season Breakdown Records</h2><p className="mt-1 text-sm text-slate-400">See the best all-play records across league history.</p></div>
+        <ChevronRight className="w-5 h-5 shrink-0 text-slate-600 group-hover:text-emerald-400" />
+      </Link>
       <section>
         <SectionHeader icon={CalendarDays} iconClass="text-purple-400" title="Every Season" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
