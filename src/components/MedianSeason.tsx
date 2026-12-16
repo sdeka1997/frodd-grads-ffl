@@ -172,25 +172,25 @@ function FinalStandingsTable({ data }: { data: SeasonWhatIf }) {
   );
 }
 
-function RegularSeasonTable({ data }: { data: SeasonWhatIf }) {
+function RegularSeasonTable({ data }: { data: { year: string; playoffTeamCount: number; real: SeasonWhatIf['real']; standings: SeasonWhatIf['real'] } }) {
   const realSeed = new Map(data.real.map(r => [r.manager, r.seed]));
   return (
     <>
       <div className="overflow-x-auto -mx-6 md:mx-0">
-        <table className="w-full text-sm min-w-[560px]">
+        <table className="w-full text-sm min-w-[560px] xl:min-w-0">
           <thead>
             <tr className="text-left text-xs text-slate-500 border-b border-slate-800">
               <th className="py-2 pl-6 md:pl-0 pr-3 font-medium">Seed</th>
               <th className="py-2 pr-3 font-medium">Manager</th>
               <th className="py-2 pr-3 font-medium text-right">Record</th>
               <th className="py-2 pr-3 font-medium text-right">H2H</th>
-              <th className="py-2 pr-3 font-medium text-right">vs Median</th>
+              <th className="py-2 pr-3 font-medium text-right whitespace-nowrap">vs Median</th>
               <th className="py-2 pr-3 font-medium text-right">PF</th>
-              <th className="py-2 pr-6 md:pr-0 font-medium text-right">Real seed</th>
+              <th className="py-2 pr-6 md:pr-0 font-medium text-right whitespace-nowrap">Real seed</th>
             </tr>
           </thead>
           <tbody>
-            {data.medianResult.standings.map(r => (
+            {data.standings.map(r => (
               <tr
                 key={r.manager}
                 className={`border-b border-slate-800/60 ${r.seed === data.playoffTeamCount ? 'border-b-2 border-b-emerald-500/40' : ''} ${r.seed > data.playoffTeamCount ? 'text-slate-400' : ''}`}
@@ -201,7 +201,7 @@ function RegularSeasonTable({ data }: { data: SeasonWhatIf }) {
                 <td className="py-2.5 pr-3 text-right tabular-nums text-slate-400">{r.h2hWins}-{r.h2hLosses}</td>
                 <td className="py-2.5 pr-3 text-right tabular-nums text-slate-400">{r.medianWins}-{r.medianLosses}</td>
                 <td className="py-2.5 pr-3 text-right tabular-nums text-slate-400">{r.pf.toFixed(2)}</td>
-                <td className="py-2.5 pr-6 md:pr-0 text-right tabular-nums">
+                <td className="py-2.5 pr-6 md:pr-0 text-right tabular-nums whitespace-nowrap">
                   <span className="text-slate-500 mr-2">{realSeed.get(r.manager)}</span>
                   <PlaceDelta from={realSeed.get(r.manager)!} to={r.seed} />
                 </td>
@@ -217,8 +217,46 @@ function RegularSeasonTable({ data }: { data: SeasonWhatIf }) {
   );
 }
 
+function BreakdownStandings({ data }: { data: Pick<SeasonWhatIf, 'breakdown' | 'real' | 'playoffTeamCount'> }) {
+  return (
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
+          <SectionHeader icon={ListOrdered} iconClass="text-blue-400" title="Breakdown Standings" />
+          <p className="mb-5 text-sm text-slate-400">Each team plays every other team every week, using actual scores.</p>
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[320px]">
+            <thead><tr className="text-left text-xs text-slate-500 border-b border-slate-800"><th className="py-2 pr-3 font-medium">Rank</th><th className="py-2 pr-3 font-medium">Manager</th><th className="py-2 pr-3 font-medium text-right">Record</th><th className="py-2 pr-3 font-medium text-right">PF</th><th className="py-2 font-medium text-right">Real seed</th></tr></thead>
+            <tbody>{data.breakdown.map((row, i) => {
+              const realSeed = data.real.find(r => r.manager === row.manager)!.seed;
+              return <tr key={row.manager} className={`border-b border-slate-800/60 ${i + 1 === data.playoffTeamCount ? 'border-b-2 border-b-emerald-500/40' : ''} ${i + 1 > data.playoffTeamCount ? 'text-slate-400' : ''}`}><td className="py-2.5 pr-3 font-bold tabular-nums">{i + 1}</td><td className="py-2.5 pr-3 font-medium">{row.manager}</td><td className="py-2.5 pr-3 text-right tabular-nums font-semibold">{row.wins}-{row.losses}{row.ties ? `-${row.ties}` : ''}</td><td className="py-2.5 pr-3 text-right tabular-nums text-slate-400">{row.pf.toFixed(2)}</td><td className="py-2.5 text-right tabular-nums"><span className="text-slate-500 mr-2">{realSeed}</span><PlaceDelta from={realSeed} to={i + 1} /></td></tr>;
+            })}</tbody>
+          </table></div>
+          <p className="mt-3 text-xs text-slate-500">The line marks the playoff cutoff (top {data.playoffTeamCount}). Ties count as half a win; points for breaks ties in the standings.</p>
+        </section>
+  );
+}
+
+export function MedianRegularSeason({ data, years }: { data: ReturnType<typeof import('@/utils/medianScoring').get2026MedianStandings>; years: string[] }) {
+  return (
+    <div className="space-y-6 md:space-y-10">
+      <header className="border-b border-slate-800 pb-8">
+        <Link href="/median" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-emerald-400 transition-colors mb-3"><ArrowLeft className="w-4 h-4" />All seasons</Link>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <h1 className="text-3xl md:text-4xl font-extrabold flex items-center gap-3"><Scale className="w-8 h-8 md:w-10 md:h-10 text-emerald-400" />What If: Median Scoring</h1>
+          <YearDropdown year={data.year} years={years} />
+        </div>
+      </header>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
+          <SectionHeader icon={ListOrdered} iconClass="text-purple-400" title="Median Standings" />
+          <p className="mb-5 text-sm text-slate-400">Regular-season records with an extra win or loss against the weekly median.</p>
+          <RegularSeasonTable data={data} />
+        </section>
+        <BreakdownStandings data={data} />
+      </div>
+    </div>
+  );
+}
+
 export default function MedianSeason({ data, years }: { data: SeasonWhatIf; years: string[] }) {
-  const [standingsView, setStandingsView] = useState<'final' | 'regular'>('final');
   const median = data.medianResult;
   const of = (b: BracketName) => ({ games: median.games.filter(g => g.bracket === b), byes: median.byes.filter(x => x.bracket === b) });
   // Bracket and ladder Sackos fit beside the playoff bracket; round-robin years stack with their table
@@ -303,23 +341,18 @@ export default function MedianSeason({ data, years }: { data: SeasonWhatIf; year
         </section>
       </div>
 
-      {/* STANDINGS — final / regular season toggle */}
       <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8">
-        <SectionHeader icon={ListOrdered} iconClass="text-purple-400" title="Standings">
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950/60 p-1 text-sm">
-            {([['final', 'Final'], ['regular', 'Regular season']] as const).map(([view, label]) => (
-              <button
-                key={view}
-                onClick={() => setStandingsView(view)}
-                className={`px-3 py-1 rounded-md font-medium transition-colors ${standingsView === view ? 'bg-slate-800 text-emerald-400' : 'text-slate-400 hover:text-slate-200'}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </SectionHeader>
-        {standingsView === 'final' ? <FinalStandingsTable data={data} /> : <RegularSeasonTable data={data} />}
+        <SectionHeader icon={ListOrdered} iconClass="text-purple-400" title="Final Standings" />
+        <FinalStandingsTable data={data} />
       </section>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
+          <SectionHeader icon={ListOrdered} iconClass="text-purple-400" title="Median Standings" />
+          <p className="mb-5 text-sm text-slate-400">Regular-season records with an extra win or loss against the weekly median.</p>
+          <RegularSeasonTable data={{ ...data, standings: data.medianResult.standings }} />
+        </section>
+        <BreakdownStandings data={data} />
+      </div>
     </div>
   );
 }

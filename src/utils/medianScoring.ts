@@ -13,6 +13,7 @@ import m2022 from '../data/matchups/2022_espn.json';
 import m2023 from '../data/matchups/2023_espn.json';
 import m2024 from '../data/matchups/2024_espn.json';
 import m2025 from '../data/matchups/2025_sleeper.json';
+import m2026 from '../data/matchups/2026_sleeper.json';
 
 interface MatchupSide {
   manager: string;
@@ -34,7 +35,37 @@ const MATCHUPS: Record<string, MatchupFile> = {
   '2025': m2025 as MatchupFile,
 };
 
-export const MEDIAN_YEARS = Object.keys(MATCHUPS).sort((a, b) => parseInt(b) - parseInt(a));
+export const MEDIAN_YEARS = [...Object.keys(MATCHUPS), '2026'].sort((a, b) => parseInt(b) - parseInt(a));
+
+function breakdownStandings(file: MatchupFile) {
+  const totals = new Map<string, { manager: string; wins: number; losses: number; ties: number; pf: number }>();
+  for (const [week, scores] of weeklyScores(file)) {
+    if (week > file.settings.regularSeasonLength) continue;
+    for (const [manager, points] of scores) {
+      const row = totals.get(manager) ?? { manager, wins: 0, losses: 0, ties: 0, pf: 0 };
+      row.pf += points;
+      for (const [opponent, otherPoints] of scores) {
+        if (opponent === manager) continue;
+        if (points > otherPoints) row.wins++;
+        else if (points < otherPoints) row.losses++;
+        else row.ties++;
+      }
+      totals.set(manager, row);
+    }
+  }
+  return [...totals.values()].sort((a, b) => (b.wins + b.ties / 2) - (a.wins + a.ties / 2) || b.pf - a.pf);
+}
+
+export function get2026MedianStandings() {
+  const file = m2026 as MatchupFile;
+  return {
+    year: '2026',
+    playoffTeamCount: file.settings.playoffTeamCount,
+    real: new SeasonSim(file, false).seededStandings(),
+    standings: new SeasonSim(file, true).seededStandings(),
+    breakdown: breakdownStandings(file),
+  };
+}
 
 /* ---------------- Types ---------------- */
 
@@ -490,6 +521,7 @@ export interface SeasonWhatIf {
   /** manager -> real finishing place (1 = champion) */
   realFinish: Record<string, number>;
   medianResult: SeasonResult;
+  breakdown: ReturnType<typeof breakdownStandings>;
 }
 
 export function runSeason(year: string, median: boolean): SeasonResult {
@@ -519,9 +551,10 @@ export function getMedianWhatIf(year: string): SeasonWhatIf {
     realChampion: season.find(t => t.playoff_finish === '1st')?.owner ?? '',
     realSacko: season.find(t => t.playoff_finish === `${season.length}th`)?.owner ?? '',
     medianResult: runSeason(year, true),
+    breakdown: breakdownStandings(MATCHUPS[year]),
   };
 }
 
 export function getAllMedianWhatIfs(): SeasonWhatIf[] {
-  return MEDIAN_YEARS.map(getMedianWhatIf);
+  return Object.keys(MATCHUPS).sort((a, b) => parseInt(b) - parseInt(a)).map(getMedianWhatIf);
 }
