@@ -4,18 +4,18 @@
     {
       "manager": "Nikhil",
       "wins": 57,
-      "losses": 52,
-      "pf_vs_avg": 0.84,
-      "pa_vs_avg": 0.95,
+      "losses": 53,
+      "pf_vs_avg": 0.9,
+      "pa_vs_avg": 1.03,
       "championships": 0,
       "playoff_record": "5-5"
     },
     {
       "manager": "Arun",
-      "wins": 54,
+      "wins": 55,
       "losses": 55,
-      "pf_vs_avg": -4.25,
-      "pa_vs_avg": -2.23,
+      "pf_vs_avg": -4.19,
+      "pa_vs_avg": -2.41,
       "championships": 1,
       "playoff_record": "3-4"
     },
@@ -30,37 +30,37 @@
     },
     {
       "manager": "Asad",
-      "wins": 54,
+      "wins": 55,
       "losses": 55,
-      "pf_vs_avg": -0.37,
-      "pa_vs_avg": 0.51,
+      "pf_vs_avg": -0.28,
+      "pa_vs_avg": 0.57,
       "championships": 1,
       "playoff_record": "7-4"
     },
     {
       "manager": "Manuj",
-      "wins": 51,
+      "wins": 52,
       "losses": 58,
-      "pf_vs_avg": -2.04,
-      "pa_vs_avg": -1.38,
+      "pf_vs_avg": -1.99,
+      "pa_vs_avg": -1.52,
       "championships": 0,
       "playoff_record": "1-2"
     },
     {
       "manager": "Palanki",
-      "wins": 55,
+      "wins": 56,
       "losses": 54,
-      "pf_vs_avg": 3.85,
-      "pa_vs_avg": 1.38,
+      "pf_vs_avg": 3.91,
+      "pa_vs_avg": 1.33,
       "championships": 1,
       "playoff_record": "5-3"
     },
     {
       "manager": "Ameesh",
       "wins": 56,
-      "losses": 53,
-      "pf_vs_avg": -1.35,
-      "pa_vs_avg": 0.44,
+      "losses": 54,
+      "pf_vs_avg": -1.33,
+      "pa_vs_avg": 0.48,
       "championships": 1,
       "playoff_record": "4-4"
     },
@@ -75,55 +75,55 @@
     },
     {
       "manager": "Ro K",
-      "wins": 50,
+      "wins": 51,
       "losses": 59,
-      "pf_vs_avg": 3.47,
-      "pa_vs_avg": 3.94,
+      "pf_vs_avg": 3.49,
+      "pa_vs_avg": 3.9,
       "championships": 0,
       "playoff_record": "2-3"
     },
     {
       "manager": "Sai",
       "wins": 54,
-      "losses": 55,
-      "pf_vs_avg": -0.06,
-      "pa_vs_avg": 1.5,
+      "losses": 56,
+      "pf_vs_avg": -0.09,
+      "pa_vs_avg": 1.59,
       "championships": 2,
       "playoff_record": "10-3"
     },
     {
       "manager": "Swapnav",
       "wins": 59,
-      "losses": 50,
-      "pf_vs_avg": 2.92,
-      "pa_vs_avg": 0.1,
+      "losses": 51,
+      "pf_vs_avg": 2.7,
+      "pa_vs_avg": 0.11,
       "championships": 1,
       "playoff_record": "4-4"
     },
     {
       "manager": "Ro B",
       "wins": 52,
-      "losses": 57,
-      "pf_vs_avg": -1.39,
-      "pa_vs_avg": -2.37,
+      "losses": 58,
+      "pf_vs_avg": -1.44,
+      "pa_vs_avg": -2.25,
       "championships": 0,
       "playoff_record": "2-5"
     },
     {
       "manager": "Smeet",
       "wins": 44,
-      "losses": 52,
-      "pf_vs_avg": -3.71,
-      "pa_vs_avg": 0.48,
+      "losses": 53,
+      "pf_vs_avg": -3.84,
+      "pa_vs_avg": 0.51,
       "championships": 0,
       "playoff_record": "1-3"
     },
     {
       "manager": "Shrey",
-      "wins": 40,
+      "wins": 41,
       "losses": 29,
-      "pf_vs_avg": 3.46,
-      "pa_vs_avg": -1.64,
+      "pf_vs_avg": 3.56,
+      "pa_vs_avg": -1.72,
       "championships": 0,
       "playoff_record": "0-4"
     }
@@ -2417,11 +2417,11 @@
         "team": "prisoners’ dilemma",
         "regular_season": {
           "wins": 9,
-          "losses": 4,
-          "pf": 1384.46,
-          "pa": 1330.4,
-          "pf_pg": 106.5,
-          "pa_pg": 102.34
+          "losses": 5,
+          "pf": 1464.84,
+          "pa": 1433.74,
+          "pf_pg": 104.63,
+          "pa_pg": 102.41
         },
         "post_season": {
           "wins": 0,
@@ -2444,11 +2444,11 @@
         "team": "It Matters. ",
         "regular_season": {
           "wins": 5,
-          "losses": 8,
-          "pf": 1283.44,
-          "pa": 1304.8,
-          "pf_pg": 98.73,
-          "pa_pg": 100.37
+          "losses": 9,
+          "pf": 1392,
+          "pa": 1415.64,
+          "pf_pg": 99.43,
+          "pa_pg": 101.12
         },
         "post_season": {
           "wins": 0,
@@ -2470,12 +2470,12 @@
         "owner": "Asad",
         "team": "Bhayshul Bhai",
         "regular_season": {
-          "wins": 8,
+          "wins": 9,
           "losses": 5,
-          "pf": 1596.6,
-          "pa": 1404.52,
-          "pf_pg": 122.82,
-          "pa_pg": 108.04
+          "pf": 1707.44,
+          "pa": 1513.08,
+          "pf_pg": 121.96,
+          "pa_pg": 108.08
         },
         "post_season": {
           "wins": 0,
@@ -2497,12 +2497,12 @@
         "owner": "Arun",
         "team": "PantomimeKane",
         "regular_season": {
-          "wins": 6,
+          "wins": 7,
           "losses": 7,
-          "pf": 1269.38,
-          "pa": 1272.36,
-          "pf_pg": 97.64,
-          "pa_pg": 97.87
+          "pf": 1372.72,
+          "pa": 1352.74,
+          "pf_pg": 98.05,
+          "pa_pg": 96.62
         },
         "post_season": {
           "wins": 0,
@@ -2525,11 +2525,11 @@
         "team": "Brian Cortese",
         "regular_season": {
           "wins": 3,
-          "losses": 10,
-          "pf": 1233.44,
-          "pa": 1501.7,
-          "pf_pg": 94.88,
-          "pa_pg": 115.52
+          "losses": 11,
+          "pf": 1335.52,
+          "pa": 1608.34,
+          "pf_pg": 95.39,
+          "pa_pg": 114.88
         },
         "post_season": {
           "wins": 0,
@@ -2552,11 +2552,11 @@
         "team": "ICEMAN SZN",
         "regular_season": {
           "wins": 6,
-          "losses": 7,
-          "pf": 1293.58,
-          "pa": 1282.06,
-          "pf_pg": 99.51,
-          "pa_pg": 98.62
+          "losses": 8,
+          "pf": 1387.96,
+          "pa": 1394.04,
+          "pf_pg": 99.14,
+          "pa_pg": 99.57
         },
         "post_season": {
           "wins": 0,
@@ -2579,11 +2579,11 @@
         "team": "#Swacko",
         "regular_season": {
           "wins": 9,
-          "losses": 4,
-          "pf": 1417.94,
-          "pa": 1272.18,
-          "pf_pg": 109.07,
-          "pa_pg": 97.86
+          "losses": 5,
+          "pf": 1503.26,
+          "pa": 1377.78,
+          "pf_pg": 107.38,
+          "pa_pg": 98.41
         },
         "post_season": {
           "wins": 0,
@@ -2605,12 +2605,12 @@
         "owner": "Ro K",
         "team": "rokrish96",
         "regular_season": {
-          "wins": 7,
+          "wins": 8,
           "losses": 6,
-          "pf": 1323.12,
-          "pa": 1327.64,
-          "pf_pg": 101.78,
-          "pa_pg": 102.13
+          "pf": 1429.76,
+          "pa": 1429.72,
+          "pf_pg": 102.13,
+          "pa_pg": 102.12
         },
         "post_season": {
           "wins": 0,
@@ -2632,12 +2632,12 @@
         "owner": "Manuj",
         "team": "The Blue Tent",
         "regular_season": {
-          "wins": 8,
+          "wins": 9,
           "losses": 5,
-          "pf": 1306.6,
-          "pa": 1266.9,
-          "pf_pg": 100.51,
-          "pa_pg": 97.45
+          "pf": 1412.2,
+          "pa": 1352.22,
+          "pf_pg": 100.87,
+          "pa_pg": 96.59
         },
         "post_season": {
           "wins": 0,
@@ -2659,11 +2659,11 @@
         "owner": "Palanki",
         "team": "It Doesn’t Matter.",
         "regular_season": {
-          "wins": 9,
+          "wins": 10,
           "losses": 4,
-          "pf": 1378.4,
-          "pa": 1268.12,
-          "pf_pg": 106.03,
+          "pf": 1491.54,
+          "pa": 1365.66,
+          "pf_pg": 106.54,
           "pa_pg": 97.55
         },
         "post_season": {
@@ -2687,11 +2687,11 @@
         "team": "Falafel over Rice ",
         "regular_season": {
           "wins": 3,
-          "losses": 10,
-          "pf": 1160.54,
-          "pa": 1355.62,
-          "pf_pg": 89.27,
-          "pa_pg": 104.28
+          "losses": 11,
+          "pf": 1258.08,
+          "pa": 1468.76,
+          "pf_pg": 89.86,
+          "pa_pg": 104.91
         },
         "post_season": {
           "wins": 0,
@@ -2713,12 +2713,12 @@
         "owner": "Shrey",
         "team": "Cookin’ with Kraft cheese",
         "regular_season": {
-          "wins": 5,
+          "wins": 6,
           "losses": 8,
-          "pf": 1327.66,
-          "pa": 1388.86,
-          "pf_pg": 102.13,
-          "pa_pg": 106.84
+          "pf": 1439.64,
+          "pa": 1483.24,
+          "pf_pg": 102.83,
+          "pa_pg": 105.95
         },
         "post_season": {
           "wins": 0,
