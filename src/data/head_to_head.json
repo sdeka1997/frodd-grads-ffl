@@ -1948,7 +1948,44 @@
           "Sai",
           "Shrey"
         ],
-        "matrix": {}
+        "matrix": {
+          "Arun": {
+            "Palanki": "0-1"
+          },
+          "Palanki": {
+            "Arun": "1-0"
+          },
+          "Swapnav": {
+            "Manuj": "1-0"
+          },
+          "Manuj": {
+            "Swapnav": "0-1"
+          },
+          "Smeet": {
+            "Shrey": "1-0"
+          },
+          "Shrey": {
+            "Smeet": "0-1"
+          },
+          "Asad": {
+            "Ro K": "0-1"
+          },
+          "Ro K": {
+            "Asad": "1-0"
+          },
+          "Ameesh": {
+            "Ro B": "1-0"
+          },
+          "Ro B": {
+            "Ameesh": "0-1"
+          },
+          "Nikhil": {
+            "Sai": "1-0"
+          },
+          "Sai": {
+            "Nikhil": "0-1"
+          }
+        }
       }
     }
   }
