@@ -29,7 +29,7 @@ export default function BracketView({ games, byes, finalMark, showSeeds = true }
     <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0">
       <div className="flex gap-3 min-w-max">
         {weeks.map(week => {
-          const weekByes = byes.filter(b => b.week === week);
+          const weekByes = byes.filter(b => b.week === week).sort((a, b) => a.seed - b.seed);
           return (
             <div key={week} className="w-48 flex flex-col">
               <div className="text-xs font-semibold text-slate-500 text-center mb-3">Week {week}</div>
@@ -45,14 +45,17 @@ export default function BracketView({ games, byes, finalMark, showSeeds = true }
                 </div>
               )}
               <div className="flex-1 flex flex-col justify-around gap-3">
-                {games.filter(g => g.week === week).map((g, i) => (
-                  <div key={i} className="rounded-lg border border-slate-800 bg-slate-950/60 overflow-hidden text-sm">
-                    <div className="px-3 pt-2 pb-0.5 text-[11px] uppercase tracking-wide text-slate-500 truncate">{g.round}</div>
-                    {side(g, g.a)}
-                    <div className="border-t border-slate-800/60" />
-                    {side(g, g.b)}
-                  </div>
-                ))}
+                {games.filter(g => g.week === week).map((g, i) => {
+                  const [top, bottom] = [g.a, g.b].sort((a, b) => a.seed - b.seed);
+                  return (
+                    <div key={i} className="rounded-lg border border-slate-800 bg-slate-950/60 overflow-hidden text-sm">
+                      <div className="px-3 pt-2 pb-0.5 text-[11px] uppercase tracking-wide text-slate-500 truncate">{g.round}</div>
+                      {side(g, top)}
+                      <div className="border-t border-slate-800/60" />
+                      {side(g, bottom)}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           );
