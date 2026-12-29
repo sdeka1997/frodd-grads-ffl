@@ -122,7 +122,7 @@ export default function MedianLanding({ seasons }: { seasons: SeasonWhatIf[] }) 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           <Link href="/median/2026" className="group bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-emerald-500/40 hover:bg-slate-800/40 transition-colors">
             <div className="flex items-center justify-between"><span className="text-xl font-extrabold">2026</span><ChevronRight className="w-5 h-5 text-slate-600 group-hover:text-emerald-400 transition-colors" /></div>
-            <p className="mt-4 text-sm text-slate-400">Regular-season standings available · postseason in progress</p>
+            <p className="mt-4 text-sm text-slate-400">Postseason underway · completed rounds and pending matchups</p>
           </Link>
           {seasons.map(s => (
             <Link
