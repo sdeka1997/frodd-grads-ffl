@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import MedianSeason, { MedianRegularSeason } from '@/components/MedianSeason';
+import MedianSeason, { MedianCurrentSeason } from '@/components/MedianSeason';
 import { MEDIAN_YEARS, getMedianWhatIf, get2026MedianStandings } from '@/utils/medianScoring';
 
 // Only seasons with data exist; anything else 404s
@@ -23,6 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MedianSeasonPage({ params }: Props) {
   const { year } = await params;
   if (!MEDIAN_YEARS.includes(year)) notFound();
-  if (year === '2026') return <MedianRegularSeason data={get2026MedianStandings()} years={MEDIAN_YEARS} />;
+  if (year === '2026') return <MedianCurrentSeason data={get2026MedianStandings()} years={MEDIAN_YEARS} />;
   return <MedianSeason data={getMedianWhatIf(year)} years={MEDIAN_YEARS} />;
 }

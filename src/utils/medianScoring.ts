@@ -21,8 +21,8 @@ interface MatchupSide {
 }
 
 interface MatchupFile {
-  settings: { regularSeasonLength: number; playoffTeamCount: number };
-  matchups: { period: number; isPlayoff: boolean; home?: MatchupSide | null; away?: MatchupSide | null }[];
+  settings: { regularSeasonLength: number; playoffTeamCount: number; status?: string; lastScoredWeek?: number };
+  matchups: { period: number; isPlayoff: boolean; label?: string; home?: MatchupSide | null; away?: MatchupSide | null }[];
 }
 
 const MATCHUPS: Record<string, MatchupFile> = {
@@ -56,12 +56,23 @@ function breakdownStandings(file: MatchupFile) {
   return [...totals.values()].sort((a, b) => (b.wins + b.ties / 2) - (a.wins + a.ties / 2) || b.pf - a.pf);
 }
 
-export function get2026MedianStandings() {
-  const file = m2026 as MatchupFile;
+export function get2026MedianStandings(file: MatchupFile = m2026 as MatchupFile) {
+  const postseason = replay2026Postseason(file);
+  const real = new SeasonSim(file, false);
+  const actualOutcome = (label: string, loser = false) => {
+    const game = file.matchups.find(m => m.label === label && m.period <= postseason.lastScoredWeek);
+    if (!game?.home || !game.away) return '';
+    const aWins = game.home.points > game.away.points ||
+      (game.home.points === game.away.points && real.seedOf(game.home.manager) < real.seedOf(game.away.manager));
+    return (aWins !== loser ? game.home : game.away).manager;
+  };
   return {
     year: '2026',
+    postseason,
+    realSacko: actualOutcome('sacko_final', true),
+    realChampion: actualOutcome('championship'),
     playoffTeamCount: file.settings.playoffTeamCount,
-    real: new SeasonSim(file, false).seededStandings(),
+    real: real.seededStandings(),
     standings: new SeasonSim(file, true).seededStandings(),
     breakdown: breakdownStandings(file),
   };
@@ -147,6 +158,7 @@ interface Pairing {
 function weeklyScores(file: MatchupFile): Map<number, Map<string, number>> {
   const weeks = new Map<number, Map<string, number>>();
   for (const m of file.matchups) {
+    if (file.settings.status === 'in_progress' && m.period > (file.settings.lastScoredWeek ?? 0)) continue;
     if (!weeks.has(m.period)) weeks.set(m.period, new Map());
     for (const side of [m.home, m.away]) {
       if (side) weeks.get(m.period)!.set(side.manager, side.points);
@@ -557,4 +569,91 @@ export function getMedianWhatIf(year: string): SeasonWhatIf {
 
 export function getAllMedianWhatIfs(): SeasonWhatIf[] {
   return Object.keys(MATCHUPS).sort((a, b) => parseInt(b) - parseInt(a)).map(getMedianWhatIf);
+}
+
+
+/** A known matchup whose week has not finished scoring. */
+export interface PendingGame {
+  bracket: BracketName;
+  week: number;
+  round: string;
+  a: { manager: string; seed: number; points: null };
+  b: { manager: string; seed: number; points: null };
+  winner: null;
+}
+
+/** Replay only rounds with finalized scores; never advance a team using a missing score. */
+function replay2026Postseason(file: MatchupFile) {
+  const sim = new SeasonSim(file, true);
+  const real = new SeasonSim(file, false);
+  const scores = weeklyScores(file);
+  const lastScoredWeek = file.settings.status === 'in_progress'
+    ? file.settings.lastScoredWeek ?? 0
+    : Math.max(...scores.keys());
+  const pendingGames: PendingGame[] = [];
+  const finish: Record<string, number> = {};
+  let champion = '';
+  let sacko = '';
+  const start = file.settings.regularSeasonLength + 1;
+  const canPlay = (week: number, a: string, b: string) =>
+    week <= lastScoredWeek && scores.get(week)?.has(a) && scores.get(week)?.has(b);
+  const play = (bracket: BracketName, week: number, round: string, a: string, b: string): [string, string] | null => {
+    if (canPlay(week, a, b)) {
+      return bracket === 'sacko' ? sim.sacko(week, round, a, b)
+        : bracket === 'placement' ? sim.placement(week, round, a, b)
+        : sim.playoff(week, round, a, b);
+    }
+    pendingGames.push({ bracket, week, round, a: { manager: a, seed: sim.seedOf(a), points: null }, b: { manager: b, seed: sim.seedOf(b), points: null }, winner: null });
+    return null;
+  };
+
+  // Keep the actual top two seeds' opponent choices when those managers are eligible
+  // under median seeding. Otherwise use a fixed 1v8, 4v5, 3v6, 2v7 bracket.
+  const actualQuarterfinals = file.matchups.filter(m => m.period === start && m.label === 'quarterfinal');
+  const pick = (seed: number) => {
+    const manager = real.seed(seed);
+    const game = actualQuarterfinals.find(m => m.home?.manager === manager || m.away?.manager === manager);
+    return game?.home?.manager === manager ? game.away?.manager : game?.home?.manager;
+  };
+  const choices = [pick(1), pick(2)].map(manager => manager ? sim.seedOf(manager) : 0);
+  let pairs: Pair[] = [[1, 8], [4, 5], [3, 6], [2, 7]];
+  if (choices.every(seed => seed >= 5 && seed <= 8) && choices[0] !== choices[1]) {
+    const [higher, lower] = [5, 6, 7, 8].filter(seed => !choices.includes(seed));
+    pairs = [[1, choices[0]], [4, higher], [3, lower], [2, choices[1]]];
+  } else {
+    sim.warnings.push('The real quarterfinal picks are not both eligible under median seeding; using a fixed 1v8, 4v5, 3v6, 2v7 bracket.');
+  }
+  const qf = pairs.map(([a, b]) => play('playoff', start, 'Quarterfinal', sim.seed(a), sim.seed(b)));
+  if (qf.every((game): game is [string, string] => game !== null)) {
+    const sfA = play('playoff', start + 1, 'Semifinal', qf[0][0], qf[1][0]);
+    const sfB = play('playoff', start + 1, 'Semifinal', qf[2][0], qf[3][0]);
+    if (sfA && sfB) {
+      const final = play('playoff', start + 2, 'Championship', sfA[0], sfB[0]);
+      const third = play('placement', start + 2, '3rd place', sfA[1], sfB[1]);
+      if (final) { champion = final[0]; finish[final[0]] = 1; finish[final[1]] = 2; }
+      if (third) { finish[third[0]] = 3; finish[third[1]] = 4; }
+    }
+    const cA = play('placement', start + 1, 'Consolation semifinal', qf[0][1], qf[1][1]);
+    const cB = play('placement', start + 1, 'Consolation semifinal', qf[2][1], qf[3][1]);
+    if (cA && cB) {
+      const fifth = play('placement', start + 2, '5th place', cA[0], cB[0]);
+      const seventh = play('placement', start + 2, '7th place', cA[1], cB[1]);
+      if (fifth) { finish[fifth[0]] = 5; finish[fifth[1]] = 6; }
+      if (seventh) { finish[seventh[0]] = 7; finish[seventh[1]] = 8; }
+    }
+  }
+
+  // Preserve this season's actual Sacko pairings by seed, including bracket overrides.
+  const sackoPairs = file.matchups.filter(m => m.period === start && m.label === 'sacko_semifinal');
+  const seedPairs: Pair[] = sackoPairs.length === 2
+    ? sackoPairs.map(m => [real.seedOf(m.home!.manager), real.seedOf(m.away!.manager)])
+    : [[9, 12], [10, 11]];
+  const semis = seedPairs.map(([a, b]) => play('sacko', start, 'Sacko semifinal', sim.seed(a), sim.seed(b)));
+  if (semis.every((game): game is [string, string] => game !== null)) {
+    const final = play('sacko', start + 1, 'Sacko Bowl', semis[0][1], semis[1][1]);
+    const ninth = play('placement', start + 1, '9th place', semis[0][0], semis[1][0]);
+    if (final) { sacko = final[1]; finish[final[0]] = 11; finish[final[1]] = 12; }
+    if (ninth) { finish[ninth[0]] = 9; finish[ninth[1]] = 10; }
+  }
+  return { lastScoredWeek, games: sim.games, pendingGames, champion, sacko, finish, warnings: sim.warnings };
 }

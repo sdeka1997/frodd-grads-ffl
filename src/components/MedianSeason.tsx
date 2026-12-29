@@ -11,7 +11,7 @@ import { SectionHeader, PlaceDelta, FinishBadge, ordinal } from '@/components/Me
 function OutcomeCard({ label, icon: Icon, iconClass, real, whatIf }: {
   label: string; icon: React.ElementType; iconClass: string; real: string; whatIf: string;
 }) {
-  const changed = whatIf !== real;
+  const changed = Boolean(real && whatIf && whatIf !== real);
   return (
     <div className="bg-slate-950/60 border border-slate-800 rounded-lg p-4 md:p-5">
       <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
@@ -21,13 +21,13 @@ function OutcomeCard({ label, icon: Icon, iconClass, real, whatIf }: {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <div className="text-[11px] uppercase tracking-wide text-slate-500">Real</div>
-          <div className="text-lg md:text-xl font-bold text-slate-200 mt-0.5">{real}</div>
+          <div className="text-lg md:text-xl font-bold text-slate-200 mt-0.5">{real || 'Pending'}</div>
         </div>
         <div>
           <div className="text-[11px] uppercase tracking-wide text-slate-500">With median</div>
           <div className={`text-lg md:text-xl font-extrabold mt-0.5 ${changed ? 'text-emerald-400' : 'text-slate-200'}`}>
-            {whatIf}
-            {!changed && <span className="block text-xs font-normal text-slate-500">no change</span>}
+            {whatIf || 'Pending'}
+            {real && whatIf && !changed && <span className="block text-xs font-normal text-slate-500">no change</span>}
           </div>
         </div>
       </div>
@@ -174,7 +174,9 @@ function BreakdownStandings({ data }: { data: Pick<SeasonWhatIf, 'breakdown' | '
   );
 }
 
-export function MedianRegularSeason({ data, years }: { data: ReturnType<typeof import('@/utils/medianScoring').get2026MedianStandings>; years: string[] }) {
+export function MedianCurrentSeason({ data, years }: { data: ReturnType<typeof import('@/utils/medianScoring').get2026MedianStandings>; years: string[] }) {
+  const postseason = data.postseason;
+  const bracket = (name: BracketName) => [...postseason.games, ...postseason.pendingGames].filter(game => game.bracket === name);
   return (
     <div className="space-y-6 md:space-y-10">
       <header className="border-b border-slate-800 pb-8">
@@ -184,6 +186,32 @@ export function MedianRegularSeason({ data, years }: { data: ReturnType<typeof i
           <YearDropdown year={data.year} years={years} />
         </div>
       </header>
+      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8">
+        <SectionHeader icon={Trophy} iconClass="text-yellow-400" title={`${data.year} Postseason`} />
+        <p className="mb-5 text-sm text-slate-400">Finalized scores through Week {postseason.lastScoredWeek}. Pending matchups have no score or winner yet.</p>
+        <div className="grid gap-3 md:grid-cols-2">
+          <OutcomeCard label="Champion" icon={Trophy} iconClass="text-yellow-400" real={data.realChampion} whatIf={postseason.champion} />
+          <OutcomeCard label="Sacko" icon={Skull} iconClass="text-red-400" real={data.realSacko} whatIf={postseason.sacko} />
+        </div>
+        <p className="mt-4 text-sm text-slate-400">Median scoring changes regular-season seeds. The replay keeps the real top two seeds’ quarterfinal picks when eligible, and uses this season’s actual Sacko pairings by seed. Postseason games use head-to-head scores.</p>
+        {postseason.warnings.map(warning => <p key={warning} className="mt-2 text-sm text-amber-300">{warning}</p>)}
+      </section>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
+          <SectionHeader icon={Trophy} iconClass="text-yellow-400" title="Playoff Bracket" />
+          <BracketView games={bracket('playoff')} byes={[]} finalMark={postseason.champion ? { manager: postseason.champion, emoji: '🏆' } : undefined} />
+          {!postseason.champion && <p className="mt-4 text-xs text-slate-500">Championship in Week 17. Later matchups appear once their participants are decided.</p>}
+        </section>
+        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
+          <SectionHeader icon={Skull} iconClass="text-red-400" title="Sacko Bracket" />
+          <BracketView games={bracket('sacko')} byes={[]} finalMark={postseason.sacko ? { manager: postseason.sacko, emoji: '🤡' } : undefined} />
+        </section>
+      </div>
+      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8">
+        <SectionHeader icon={ListOrdered} iconClass="text-blue-400" title="Placement Games" />
+        <BracketView games={bracket('placement')} byes={[]} />
+        {Object.keys(postseason.finish).length > 0 && <p className="mt-4 text-sm text-slate-400">Confirmed finishes: {Object.entries(postseason.finish).sort((a, b) => a[1] - b[1]).map(([manager, place]) => `${ordinal(place)} ${manager}`).join(' · ')}</p>}
+      </section>
       <div className="grid gap-6 xl:grid-cols-2">
         <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 md:p-8 min-w-0">
           <SectionHeader icon={ListOrdered} iconClass="text-purple-400" title="Median Standings" />
