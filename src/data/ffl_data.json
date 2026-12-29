@@ -17,7 +17,7 @@
       "pf_vs_avg": -4.19,
       "pa_vs_avg": -2.41,
       "championships": 1,
-      "playoff_record": "3-4"
+      "playoff_record": "3-5"
     },
     {
       "manager": "Saiesh",
@@ -35,7 +35,7 @@
       "pf_vs_avg": -0.28,
       "pa_vs_avg": 0.57,
       "championships": 1,
-      "playoff_record": "7-4"
+      "playoff_record": "7-5"
     },
     {
       "manager": "Manuj",
@@ -44,7 +44,7 @@
       "pf_vs_avg": -1.99,
       "pa_vs_avg": -1.52,
       "championships": 0,
-      "playoff_record": "1-2"
+      "playoff_record": "1-3"
     },
     {
       "manager": "Palanki",
@@ -53,7 +53,7 @@
       "pf_vs_avg": 3.91,
       "pa_vs_avg": 1.33,
       "championships": 1,
-      "playoff_record": "5-3"
+      "playoff_record": "6-3"
     },
     {
       "manager": "Ameesh",
@@ -80,7 +80,7 @@
       "pf_vs_avg": 3.49,
       "pa_vs_avg": 3.9,
       "championships": 0,
-      "playoff_record": "2-3"
+      "playoff_record": "3-3"
     },
     {
       "manager": "Sai",
@@ -98,7 +98,7 @@
       "pf_vs_avg": 2.7,
       "pa_vs_avg": 0.11,
       "championships": 1,
-      "playoff_record": "4-4"
+      "playoff_record": "5-4"
     },
     {
       "manager": "Ro B",
@@ -116,7 +116,7 @@
       "pf_vs_avg": -3.84,
       "pa_vs_avg": 0.51,
       "championships": 0,
-      "playoff_record": "1-3"
+      "playoff_record": "2-3"
     },
     {
       "manager": "Shrey",
@@ -125,7 +125,7 @@
       "pf_vs_avg": 3.56,
       "pa_vs_avg": -1.72,
       "championships": 0,
-      "playoff_record": "0-4"
+      "playoff_record": "0-5"
     }
   ],
   "seasons": {
@@ -2424,11 +2424,11 @@
           "pa_pg": 102.41
         },
         "post_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "pf": 144.08,
+          "pa": 122,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2437,7 +2437,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "1-0"
       },
       {
         "owner": "Nikhil",
@@ -2455,13 +2455,13 @@
           "losses": 0,
           "pf": 0,
           "pa": 0,
-          "bracket": "none"
+          "bracket": "sacko"
         },
         "sacko_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0
+          "pf": 126.9,
+          "pa": 83.38
         },
         "playoff_finish": "N/A",
         "playoff_record": "0-0"
@@ -2479,10 +2479,10 @@
         },
         "post_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "losses": 1,
+          "pf": 95.68,
+          "pa": 117.64,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2491,7 +2491,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "0-1"
       },
       {
         "owner": "Arun",
@@ -2506,10 +2506,10 @@
         },
         "post_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "losses": 1,
+          "pf": 69.06,
+          "pa": 127.44,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2518,11 +2518,11 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "0-1"
       },
       {
         "owner": "Ameesh",
-        "team": "Brian Cortese",
+        "team": "I,M. Gay",
         "regular_season": {
           "wins": 3,
           "losses": 11,
@@ -2536,13 +2536,13 @@
           "losses": 0,
           "pf": 0,
           "pa": 0,
-          "bracket": "none"
+          "bracket": "sacko"
         },
         "sacko_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0
+          "pf": 136.58,
+          "pa": 83.14
         },
         "playoff_finish": "N/A",
         "playoff_record": "0-0"
@@ -2563,13 +2563,13 @@
           "losses": 0,
           "pf": 0,
           "pa": 0,
-          "bracket": "none"
+          "bracket": "sacko"
         },
         "sacko_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0
+          "losses": 1,
+          "pf": 83.14,
+          "pa": 136.58
         },
         "playoff_finish": "N/A",
         "playoff_record": "0-0"
@@ -2586,11 +2586,11 @@
           "pa_pg": 98.41
         },
         "post_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "pf": 100.06,
+          "pa": 95.8,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2599,7 +2599,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "1-0"
       },
       {
         "owner": "Ro K",
@@ -2613,11 +2613,11 @@
           "pa_pg": 102.12
         },
         "post_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "pf": 117.64,
+          "pa": 95.68,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2626,7 +2626,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "1-0"
       },
       {
         "owner": "Manuj",
@@ -2641,10 +2641,10 @@
         },
         "post_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "losses": 1,
+          "pf": 122,
+          "pa": 144.08,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2653,11 +2653,11 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "0-1"
       },
       {
         "owner": "Palanki",
-        "team": "It Doesn’t Matter.",
+        "team": "Chuba Chuba Chu Chu",
         "regular_season": {
           "wins": 10,
           "losses": 4,
@@ -2667,11 +2667,11 @@
           "pa_pg": 97.55
         },
         "post_season": {
-          "wins": 0,
+          "wins": 1,
           "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "pf": 127.44,
+          "pa": 69.06,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2680,7 +2680,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "1-0"
       },
       {
         "owner": "Sai",
@@ -2698,13 +2698,13 @@
           "losses": 0,
           "pf": 0,
           "pa": 0,
-          "bracket": "none"
+          "bracket": "sacko"
         },
         "sacko_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0
+          "losses": 1,
+          "pf": 83.38,
+          "pa": 126.9
         },
         "playoff_finish": "N/A",
         "playoff_record": "0-0"
@@ -2722,10 +2722,10 @@
         },
         "post_season": {
           "wins": 0,
-          "losses": 0,
-          "pf": 0,
-          "pa": 0,
-          "bracket": "none"
+          "losses": 1,
+          "pf": 95.8,
+          "pa": 100.06,
+          "bracket": "championship"
         },
         "sacko_season": {
           "wins": 0,
@@ -2734,7 +2734,7 @@
           "pa": 0
         },
         "playoff_finish": "N/A",
-        "playoff_record": "0-0"
+        "playoff_record": "0-1"
       }
     ]
   }

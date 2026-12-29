@@ -6,6 +6,7 @@ import { getLeagueData, SeasonTeam } from '@/utils/dataProcessing';
 import { Calendar, Medal, ArrowUpDown, Trash2, Maximize2 } from 'lucide-react';
 import Link from 'next/link';
 import SeasonModal from '@/components/SeasonModal';
+import SeasonPostseason from '@/components/SeasonPostseason';
 import { isInProgress, inProgressLabel } from '@/utils/seasons';
 
 const parseFinish = (finish: string | undefined): number => {
@@ -19,14 +20,11 @@ function SeasonsContent() {
   const years = Object.keys(data.seasons).sort((a, b) => parseInt(b) - parseInt(a));
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [selectedYear, setSelectedYear] = useState<string>(() => {
-    const y = searchParams.get('year');
-    return y && years.includes(y) ? y : years[0];
-  });
-  const [sortConfig, setSortConfig] = useState<{ key: string; direction: 'asc' | 'desc' } | null>({
-    key: 'playoff_finish',
-    direction: 'asc'
-  });
+  const requestedYear = searchParams.get('year');
+  const selectedYear = requestedYear && years.includes(requestedYear) ? requestedYear : years[0];
+  const [standingsView, setStandingsView] = useState<'final' | 'regular'>('final');
+  type SortKey = 'playoff_finish' | 'record' | 'pf' | 'pa' | 'team' | 'owner';
+  const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: 'asc' | 'desc' } | null>(null);
   const [selectedTeam, setSelectedTeam] = useState<SeasonTeam | null>(null);
 
   const seasonData = data.seasons[selectedYear];
@@ -38,12 +36,13 @@ function SeasonsContent() {
       .sort((a, b) => b.regular_season.wins - a.regular_season.wins || b.regular_season.pf - a.regular_season.pf)
       .map((t, i) => [t.owner, i + 1]),
   );
-  const finishOf = (t: SeasonTeam) => (live ? currentRank[t.owner] : parseFinish(t.playoff_finish));
+  const regular = live || standingsView === 'regular';
+  const finishOf = (t: SeasonTeam) => (regular ? currentRank[t.owner] : parseFinish(t.playoff_finish));
 
   const sortedSeason = [...seasonData].sort((a, b) => {
-    let aVal: any;
-    let bVal: any;
-    let direction = sortConfig?.direction || 'asc';
+    let aVal: string | number;
+    let bVal: string | number;
+    const direction = sortConfig?.direction || 'asc';
 
     if (!sortConfig) {
       const aFinish = finishOf(a);
@@ -69,11 +68,11 @@ function SeasonsContent() {
       aVal = a.regular_season.pa;
       bVal = b.regular_season.pa;
     } else if (key === 'team' || key === 'owner') {
-      aVal = a[key as keyof SeasonTeam];
-      bVal = b[key as keyof SeasonTeam];
+      aVal = a[key];
+      bVal = b[key];
     } else {
-      aVal = (a as any)[key];
-      bVal = (b as any)[key];
+      aVal = 0;
+      bVal = 0;
     }
 
     if (aVal < bVal) return direction === 'asc' ? -1 : 1;
@@ -81,7 +80,7 @@ function SeasonsContent() {
     return 0;
   });
 
-  const handleSort = (key: string) => {
+  const handleSort = (key: SortKey) => {
     let direction: 'asc' | 'desc' = 'asc';
     if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
@@ -89,7 +88,7 @@ function SeasonsContent() {
     setSortConfig({ key, direction });
   };
 
-  const getSortIcon = (key: string) => {
+  const getSortIcon = (key: SortKey) => {
     if (sortConfig?.key === key) {
       return <ArrowUpDown className={`w-3 h-3 ml-1 inline-block ${sortConfig.direction === 'desc' ? 'rotate-180' : ''} text-emerald-400`} />;
     }
@@ -114,9 +113,10 @@ function SeasonsContent() {
           Season History
         </h1>
         <select
+          aria-label="Season"
           value={selectedYear}
           onChange={(e) => {
-            setSelectedYear(e.target.value);
+            setSelectedTeam(null);
             setSortConfig(null);
             router.replace(`?year=${e.target.value}`, { scroll: false });
           }}
@@ -131,18 +131,31 @@ function SeasonsContent() {
       {live && (
         <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
           <span className="font-semibold">{inProgressLabel(selectedYear)}.</span>{' '}
-          Ranked by current record, then points for. Finishes, the champion and the Sacko are added when the season ends.
+          Ranked by current record, then points for. Final standings, the champion and the Sacko are added when the season ends.
         </div>
       )}
 
+      <SeasonPostseason year={selectedYear} teams={seasonData} />
+
       <div className="bg-slate-900 rounded-xl border border-slate-800 overflow-hidden shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-6 border-b border-slate-800">
+          <h2 className="text-xl font-bold">Standings</h2>
+          {!live && <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950/60 p-1 text-sm">
+            {([['final', 'Final'], ['regular', 'Regular season']] as const).map(([view, label]) => <button
+              key={view}
+              aria-pressed={standingsView === view}
+              onClick={() => { setStandingsView(view); setSortConfig(null); }}
+              className={`rounded-md px-3 py-1 font-medium transition-colors ${standingsView === view ? 'bg-slate-800 text-emerald-400' : 'text-slate-400 hover:text-slate-200'}`}
+            >{label}</button>)}
+          </div>}
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="text-xs text-slate-400 uppercase bg-slate-950/50 border-b border-slate-800">
               <tr>
                 <th className="px-3 py-4 w-8"></th>
                 <th className="px-6 py-4 cursor-pointer group hover:bg-slate-800 transition-colors whitespace-nowrap" onClick={() => handleSort('playoff_finish')}>
-                  <div className="flex items-center">{live ? 'Current Rank' : 'Standing'} {getSortIcon('playoff_finish')}</div>
+                  <div className="flex items-center">{regular ? (live ? 'Current Rank' : 'Rank') : 'Standing'} {getSortIcon('playoff_finish')}</div>
                 </th>
                 <th className="px-6 py-4 cursor-pointer group hover:bg-slate-800 transition-colors whitespace-nowrap" onClick={() => handleSort('team')}>
                   <div className="flex items-center">Team Name {getSortIcon('team')}</div>
@@ -172,7 +185,7 @@ function SeasonsContent() {
                     <Maximize2 className="w-3.5 h-3.5 text-slate-600" />
                   </td>
                   <td className="px-6 py-4">
-                    {live ? (
+                    {regular ? (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300">
                         #{currentRank[team.owner]}
                       </span>
