@@ -64,4 +64,3 @@ export default function BracketView({ games, byes, finalMark, showSeeds = true }
     </div>
   );
 }
-
