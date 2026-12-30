@@ -1950,40 +1950,52 @@
         ],
         "matrix": {
           "Arun": {
-            "Palanki": "0-1"
+            "Palanki": "0-1",
+            "Manuj": "0-1"
           },
           "Palanki": {
-            "Arun": "1-0"
+            "Arun": "1-0",
+            "Swapnav": "1-0"
           },
           "Swapnav": {
-            "Manuj": "1-0"
+            "Manuj": "1-0",
+            "Palanki": "0-1"
           },
           "Manuj": {
-            "Swapnav": "0-1"
+            "Swapnav": "0-1",
+            "Arun": "1-0"
           },
           "Smeet": {
-            "Shrey": "1-0"
-          },
-          "Shrey": {
-            "Smeet": "0-1"
-          },
-          "Asad": {
+            "Shrey": "1-0",
             "Ro K": "0-1"
           },
+          "Shrey": {
+            "Smeet": "0-1",
+            "Asad": "0-1"
+          },
+          "Asad": {
+            "Ro K": "0-1",
+            "Shrey": "1-0"
+          },
           "Ro K": {
-            "Asad": "1-0"
+            "Asad": "1-0",
+            "Smeet": "1-0"
           },
           "Ameesh": {
-            "Ro B": "1-0"
+            "Ro B": "1-0",
+            "Nikhil": "0-1"
           },
           "Ro B": {
-            "Ameesh": "0-1"
+            "Ameesh": "0-1",
+            "Sai": "0-1"
           },
           "Nikhil": {
-            "Sai": "1-0"
+            "Sai": "1-0",
+            "Ameesh": "1-0"
           },
           "Sai": {
-            "Nikhil": "0-1"
+            "Nikhil": "0-1",
+            "Ro B": "1-0"
           }
         }
       }

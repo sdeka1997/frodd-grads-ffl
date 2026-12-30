@@ -5,7 +5,7 @@
     "totalPeriods": 17,
     "playoffTeamCount": 8,
     "status": "in_progress",
-    "lastScoredWeek": 15
+    "lastScoredWeek": 16
   },
   "mappings": {
     "teams": {
@@ -23,7 +23,7 @@
         "managerName": "Nikhil",
         "teamName": "It Matters. ",
         "playoffSeed": 5,
-        "finalRank": 0
+        "finalRank": 10
       },
       "3": {
         "teamId": 3,
@@ -47,7 +47,7 @@
         "managerName": "Ameesh",
         "teamName": "I,M. Gay",
         "playoffSeed": 3,
-        "finalRank": 0
+        "finalRank": 9
       },
       "6": {
         "teamId": 6,
@@ -55,7 +55,7 @@
         "managerName": "Ro B",
         "teamName": "ICEMAN SZN",
         "playoffSeed": 6,
-        "finalRank": 0
+        "finalRank": 11
       },
       "7": {
         "teamId": 7,
@@ -95,7 +95,7 @@
         "managerName": "Sai",
         "teamName": "Falafel over Rice ",
         "playoffSeed": 3,
-        "finalRank": 0
+        "finalRank": 12
       },
       "12": {
         "teamId": 12,
@@ -1560,6 +1560,102 @@
         "teamId": 11,
         "manager": "Sai",
         "points": 83.38
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "semifinal",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 1,
+        "manager": "Swapnav",
+        "points": 87.94
+      },
+      "away": {
+        "teamId": 10,
+        "manager": "Palanki",
+        "points": 100.64
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "semifinal",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 7,
+        "manager": "Smeet",
+        "points": 113.84
+      },
+      "away": {
+        "teamId": 8,
+        "manager": "Ro K",
+        "points": 118.48
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "5th_place_semifinal",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 4,
+        "manager": "Arun",
+        "points": 52.9
+      },
+      "away": {
+        "teamId": 9,
+        "manager": "Manuj",
+        "points": 83.24
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "5th_place_semifinal",
+      "winner": "HOME",
+      "home": {
+        "teamId": 3,
+        "manager": "Asad",
+        "points": 106.16
+      },
+      "away": {
+        "teamId": 12,
+        "manager": "Shrey",
+        "points": 78.8
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "sacko_final",
+      "winner": "AWAY",
+      "home": {
+        "teamId": 6,
+        "manager": "Ro B",
+        "points": 89.5
+      },
+      "away": {
+        "teamId": 11,
+        "manager": "Sai",
+        "points": 106.92
+      }
+    },
+    {
+      "period": 16,
+      "isPlayoff": true,
+      "label": "9th_place_final",
+      "winner": "HOME",
+      "home": {
+        "teamId": 2,
+        "manager": "Nikhil",
+        "points": 100.06
+      },
+      "away": {
+        "teamId": 5,
+        "manager": "Ameesh",
+        "points": 76.08
       }
     }
   ]
